@@ -1,0 +1,41 @@
+local Players = game:GetService("Players")
+local character = Players.LocalPlayer.Character
+local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+
+local TARGET_POSITION = Vector3.new(-655, 31, 1157)
+local F_KEY = 0x46
+
+local function pressF()
+    setrobloxinput(true)
+    keypress(F_KEY)
+    task.wait(0.1)
+    keyrelease(F_KEY)
+    print("press")
+end
+
+local function run()
+    local originalPosition = humanoidRootPart.Position
+
+    humanoidRootPart.Position = TARGET_POSITION
+    print("teleport")
+
+    task.wait(0.5)
+    pressF()
+
+    task.wait(0.3)
+    humanoidRootPart.Position = originalPosition
+    print("back")
+end
+
+
+spawn(function()
+    while true do
+        task.wait(0.1)
+        if iskeypressed(0x54) then 
+            run()
+            task.wait(1) 
+        end
+    end
+end)
+
+print("loaded")
